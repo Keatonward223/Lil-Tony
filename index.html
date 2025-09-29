@@ -1,19 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lil Tony Fan Page</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background: linear-gradient(to bottom, #1a1a1a, #333);
-        color: #fff;
-        margin: 0;
-        padding: 0;
-        scroll-behavior: smooth;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lil Tony — Interactive Site</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-indigo-900 to-purple-900 text-gray-100">
+  <!-- Navigation -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-black/30">
+    <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-pink-500 to-yellow-400 flex items-center justify-center text-black font-bold">LT</div>
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight">Lil Tony</h1>
+          <p class="text-xs text-gray-300">Beats, bars & vibes</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-4">
+        <button class="nav-btn" data-section="home">Home</button>
+        <button class="nav-btn" data-section="music">Music</button>
+        <button class="nav-btn" data-section="gallery">Gallery</button>
+        <button class="nav-btn" data-section="timeline">Timeline</button>
+        <button class="nav-btn" data-section="playground">Playground</button>
+        <button class="nav-btn" data-section="contact">Contact</button>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#" class="text-xs py-2 px-3 rounded-md bg-amber-400 text-black font-semibold">Support</a>
+        <button id="menu-toggle" class="md:hidden p-2 rounded-md bg-white/5">☰</button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="md:hidden hidden px-6 pb-4">
+      <div class="flex flex-col gap-2">
+        <button class="nav-btn text-left" data-section="home">Home</button>
+        <button class="nav-btn text-left" data-section="music">Music</button>
+        <button class="nav-btn text-left" data-section="gallery">Gallery</button>
+        <button class="nav-btn text-left" data-section="timeline">Timeline</button>
+        <button class="nav-btn text-left" data-section="playground">Playground</button>
+        <button class="nav-btn text-left" data-section="contact">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sections -->
+  <main class="max-w-6xl mx-auto px-6 py-10">
+    <!-- Home -->
+    <section id="home" class="section">
+      <h2 class="text-4xl md:text-5xl font-extrabold">Welcome to Lil Tony’s World</h2>
+      <p class="mt-3 text-gray-300">Explore the music, vibe with the beats, and join the community.</p>
+    </section>
+
+    <!-- Music -->
+    <section id="music" class="section hidden">
+      <h2 class="text-3xl font-bold">Music Player</h2>
+      <audio id="audio-player" controls class="mt-4 w-full">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <div class="mt-4 flex gap-3">
+        <button onclick="playTrack(0)" class="bg-indigo-600 px-4 py-2 rounded">Track 1</button>
+        <button onclick="playTrack(1)" class="bg-indigo-600 px-4 py-2 rounded">Track 2</button>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="section hidden">
+      <h2 class="text-3xl font-bold">Gallery</h2>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5q5vfX3CZRXcRQlCOGlm0yKl3-lX9OCbpTgFcyojTfFnk0Y1sc61vfDW8Akj7crM48K0&usqp=CAU">
+        <img src="https://i1.sndcdn.com/artworks-Gk79HmgBhti9nHLM-hwljRA-t500x500.jpg">
+        <img src="https://img1.wsimg.com/isteam/ip/a04168c2-9a0c-43f8-8691-631f1d79c655/IMG_4989.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:1280">
+      </div>
+      <div id="modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center">
+        <img id="modal-img" class="max-h-[80%] rounded-lg shadow-lg">
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="section hidden">
+      <h2 class="text-3xl font-bold">Timeline</h2>
+      <ul class="mt-4 space-y-2">
+        <li><strong>2019</strong> — First mixtape released</li>
+        <li><strong>2021</strong> — Hit single breaks charts</li>
+        <li><strong>2023</strong> — World tour begins</li>
+      </ul>
+    </section>
+
+    <!-- Playground -->
+    <section id="playground" class="section hidden">
+      <h2 class="text-3xl font-bold">Beat Playground</h2>
+      <p class="mt-2 text-gray-300">Tap the pads to make beats!</p>
+      <div class="grid grid-cols-3 gap-4 mt-4">
+        <button onclick="playBeat(60)" class="bg-pink-600 py-6 rounded-lg">Kick</button>
+        <button onclick="playBeat(80)" class="bg-purple-600 py-6 rounded-lg">Snare</button>
+        <button onclick="playBeat(100)" class="bg-blue-600 py-6 rounded-lg">Hi-Hat</button>
+      </div>
+    </section>
+
+    <!-- Contact / Fan Wall -->
+    <section id="contact" class="section hidden">
+      <h2 class="text-3xl font-bold">Fan Wall</h2>
+      <form id="fan-form" class="mt-4 flex gap-2">
+        <input id="fan-input" type="text" placeholder="Leave a message..." class="flex-1 px-3 py-2 rounded text-black">
+        <button type="submit" class="bg-green-600 px-4 rounded">Post</button>
+      </form>
+      <ul id="fan-messages" class="mt-4 space-y-2"></ul>
+    </section>
+  </main>
+
+  <script>
+    // Navigation
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.section');
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sections.forEach(sec => sec.classList.add('hidden'));
+        document.getElementById(btn.dataset.section).classList.remove('hidden');
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // Mobile menu toggle
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Music player
+    const audio = document.getElementById('audio-player');
+    const tracks = [
+      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+    ];
+    function playTrack(index) {
+      audio.src = tracks[index];
+      audio.play();
     }
 
-    header {
-        background: #ff4c4c;
-        padding: 30
+    // Gallery modal
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    document.querySelectorAll('.gallery-img').forEach(img => {
+      img.addEventListener('click', () => {
+        modalImg.src = img.src;
+        modal.classList.remove('hidden');
+      });
+    });
+    modal.addEventListener('click', () => modal.classList.add('hidden'));
+
+    // Fan wall
+    const form = document.getElementById('fan-form');
+    const input = document.getElementById('fan-input');
+    const messages = document.getElementById('fan-messages');
+    function loadMessages() {
+      messages.innerHTML = '';
+      const stored = JSON.parse(localStorage.getItem('fanMessages') || '[]');
+      stored.forEach(m => {
+        const li = document.createElement('li');
+        li.textContent = m;
+        messages.appendChild(li);
+      });
+    }
+    loadMessages();
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!input.value) return;
+      const stored = JSON.parse(localStorage.getItem('fanMessages') || '[]');
+      stored.push(input.value);
+      localStorage.setItem('fanMessages', JSON.stringify(stored));
+      input.value = '';
+      loadMessages();
+    });
+
+    // Beat playground
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    function playBeat(freq) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
+      osc.stop(ctx.currentTime + 0.5);
+    }
+  </script>
+</body>
+</html>
